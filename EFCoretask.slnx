@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/P01_StudentSystem/">
+    <Project Path="EFcoreTask/EFcoreTask.csproj" />
+  </Folder>
+</Solution>
