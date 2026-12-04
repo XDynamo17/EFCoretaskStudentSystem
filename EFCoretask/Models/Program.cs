@@ -7,93 +7,110 @@ namespace P01_StudentSystem
     {
         static void Main(string[] args)
         {
-            using var context = new StudentSystemContext();
-            Seed(context);
-            Console.WriteLine("Database seeded successfully.");
+            StudentSystemContext db = new StudentSystemContext();
+            SeedData(db);
+            Console.WriteLine("Done");
         }
 
-        static void Seed(StudentSystemContext context)
+        static void SeedData(StudentSystemContext db)
         {
-            if (context.Students.Any())
+            if (db.Students.Any())
+            {
                 return;
+            }
 
-            var student1 = new Student
+            Student s1 = new Student
             {
-                Name = "Ahmed Ali",
-                PhoneNumber = "0101234567",
-                RegisteredOn = DateTime.Now,
-                Birthday = new DateTime(2002, 5, 14)
+                Name = "Omar Khaled",
+                PhoneNumber = "1234567890",
+                RegisteredOn = new DateTime(2026, 10, 1),
+                Birthday = new DateTime(2004, 3, 22)
             };
 
-            var student2 = new Student
+            Student s2 = new Student
             {
-                Name = "Sara Hassan",
-                PhoneNumber = "0119876543",
-                RegisteredOn = DateTime.Now
+                Name = "Youssef Tarek",
+                PhoneNumber = "0987654321",
+                RegisteredOn = new DateTime(2026, 10, 5),
+                Birthday = new DateTime(2003, 11, 8)
             };
 
-            var course1 = new Course
+            Course c1 = new Course
             {
-                Name = "EF Core Fundamentals",
-                Description = "Code First and Migrations",
-                StartDate = DateTime.Now,
-                EndDate = DateTime.Now.AddMonths(2),
-                Price = 1500m
+                Name = "C# OOP",
+                Description = "Classes, inheritance and polymorphism",
+                StartDate = new DateTime(2026, 10, 10),
+                EndDate = new DateTime(2026, 12, 10),
+                Price = 1200
             };
 
-            var course2 = new Course
+            Course c2 = new Course
             {
-                Name = "ASP.NET Core Web API",
-                Description = "Building RESTful APIs",
-                StartDate = DateTime.Now.AddDays(7),
-                EndDate = DateTime.Now.AddMonths(3),
-                Price = 2000m
+                Name = "Database SQL",
+                Description = "SQL queries and ERD design",
+                StartDate = new DateTime(2026, 10, 15),
+                EndDate = new DateTime(2026, 12, 20),
+                Price = 1000
             };
 
-            var resource1 = new Resource
+            Resource r1 = new Resource
             {
-                Name = "EF Core Slides",
-                Url = "https://example.com/ef-slides",
-                ResourceType = ResourceType.Presentation,
-                Course = course1
-            };
-
-            var resource2 = new Resource
-            {
-                Name = "Migrations Video",
-                Url = "https://example.com/migrations-video",
+                Name = "Lecture 1 Video",
+                Url = "https://youtube.com/watch?v=oop101",
                 ResourceType = ResourceType.Video,
-                Course = course1
+                Course = c1
             };
 
-            var homework1 = new Homework
+            Resource r2 = new Resource
             {
-                Content = "files/hw1.pdf",
+                Name = "SQL Sheet",
+                Url = "https://drive.google.com/file/sql-notes",
+                ResourceType = ResourceType.Document,
+                Course = c2
+            };
+
+            Homework h1 = new Homework
+            {
+                Content = "C:/homeworks/oop_task1.pdf",
                 ContentType = ContentType.Pdf,
-                SubmissionTime = DateTime.Now,
-                Student = student1,
-                Course = course1
+                SubmissionTime = new DateTime(2026, 10, 20),
+                Student = s1,
+                Course = c1
             };
 
-            var homework2 = new Homework
+            Homework h2 = new Homework
             {
-                Content = "files/hw2.zip",
+                Content = "C:/homeworks/sql_task.zip",
                 ContentType = ContentType.Zip,
-                SubmissionTime = DateTime.Now,
-                Student = student2,
-                Course = course2
+                SubmissionTime = new DateTime(2026, 10, 25),
+                Student = s2,
+                Course = c2
             };
 
-            var enrollment1 = new StudentCourse { Student = student1, Course = course1 };
-            var enrollment2 = new StudentCourse { Student = student2, Course = course2 };
+            StudentCourse sc1 = new StudentCourse
+            {
+                Student = s1,
+                Course = c1
+            };
 
-            context.Students.AddRange(student1, student2);
-            context.Courses.AddRange(course1, course2);
-            context.Resources.AddRange(resource1, resource2);
-            context.HomeworkSubmissions.AddRange(homework1, homework2);
-            context.StudentCourses.AddRange(enrollment1, enrollment2);
+            StudentCourse sc2 = new StudentCourse
+            {
+                Student = s2,
+                Course = c2
+            };
 
-            context.SaveChanges();
+            db.Students.Add(s1);
+            db.Students.Add(s2);
+            db.Courses.Add(c1);
+            db.Courses.Add(c2);
+            db.Resources.Add(r1);
+            db.Resources.Add(r2);
+            db.HomeworkSubmissions.Add(h1);
+            db.HomeworkSubmissions.Add(h2);
+            db.StudentCourses.Add(sc1);
+            db.StudentCourses.Add(sc2);
+
+            db.SaveChanges();
         }
     }
 }
